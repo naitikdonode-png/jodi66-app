@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mira 555 — India's #1 Trusted Matka Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --g:#376369;--gm:#4d8992;--gd:#1d4147;--gl:#e2edef;--gpill:#edf4f5;
+  --gold:#d4a853;--goldl:#f0d78e;--goldd:#9e7830;
+  --bg:#f6f9f9;--bgsec:#ecf2f2;--card:#fff;
+  --text:#0e1c1e;--text2:#3d5a5e;--text3:#7a9599;
+  --border:#cbdadc;--bsoft:#dfeaea;
+  --font:'Inter',sans-serif;--font2:'Plus Jakarta Sans',sans-serif;
+  --ease:cubic-bezier(.4,0,.2,1);--eout:cubic-bezier(.16,1,.3,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input{font-family:var(--font);cursor:pointer;border:none;background:none;-webkit-tap-highlight-color:transparent;outline:none}
+
+/* ── Sticky Action Bar ── */
+.sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:9999;display:flex;background:rgba(246,249,249,.96);backdrop-filter:blur(16px);border-top:1px solid var(--border);padding:8px 12px calc(8px + env(safe-area-inset-bottom,0));gap:8px;transform:translateY(100%);transition:transform .4s var(--eout)}
+.sticky-bar.show{transform:translateY(0)}
+.sticky-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 10px;border-radius:12px;font-size:12px;font-weight:800;transition:transform .12s,box-shadow .12s}
+.sticky-btn:active{transform:scale(.96)}
+.sticky-btn.primary{background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;box-shadow:0 4px 12px rgba(55,99,105,.25)}
+.sticky-btn.gold{background:linear-gradient(135deg,#e2c275,#d4a853);color:#3d2d0e;box-shadow:0 4px 12px rgba(212,168,83,.25)}
+.sticky-btn.whatsapp{background:#25D366;color:#fff;box-shadow:0 4px 12px rgba(37,211,102,.25)}
+
+/* ── RIPPLE ── */
+.ripple{position:relative;overflow:hidden;isolation:isolate}
+.ripple-effect{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rippleAnim .6s ease-out;pointer-events:none}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;width:100%;margin:0 auto;max-width:1200px;z-index:1000;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;transition:background .4s var(--eout),padding .4s var(--eout),box-shadow .4s var(--eout),border-radius .4s var(--eout)}
+nav.scrolled{background:rgba(246,249,249,.94);backdrop-filter:blur(16px);box-shadow:0 2px 30px rgba(29,65,71,.1);border-radius:0 0 24px 24px;padding:10px 28px}
+.nav-logo{display:flex;align-items:center;gap:8px}
+.nav-logo img{height:40px;width:auto;display:block}
+.nav-links{display:flex;align-items:center;gap:20px}
+.nav-links a{font-size:13px;font-weight:600;color:var(--text2);transition:color .2s;position:relative;padding:4px 0}
+.nav-links a::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2.5px;background:var(--g);border-radius:4px;transition:width .3s var(--eout)}
+.nav-links a:hover{color:var(--g)}.nav-links a:hover::after{width:100%}
+.nav-cta{background:linear-gradient(135deg,var(--g),var(--gd));color:#fff!important;padding:10px 24px;border-radius:50px;font-weight:800!important;font-size:13px;box-shadow:0 4px 16px rgba(55,99,105,.3);transition:all .25s var(--eout)}
+.nav-cta:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(55,99,105,.4)}
+.nav-cta:hover::after{width:0!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;z-index:10001;position:relative}
+.hamburger span{width:26px;height:2.5px;background:var(--gd);border-radius:4px;transition:all .3s var(--eout)}
+.hamburger.open span:nth-child(1){transform:rotate(45deg) translate(5px,6px)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-6px)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:100px 20px 80px;background:linear-gradient(160deg,#f6f9f9 0%,#ecf2f2 30%,#e0eaea 100%)}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.12}
+.hero-blob-1{width:500px;height:500px;background:var(--g);top:-150px;right:-100px;animation:blobFloat 12s ease-in-out infinite}
+.hero-blob-2{width:400px;height:400px;background:var(--gold);bottom:-100px;left:-100px;animation:blobFloat 15s ease-in-out infinite reverse}
+.hero-blob-3{width:300px;height:300px;background:var(--gm);top:30%;left:55%;animation:blobFloat 10s ease-in-out infinite 2s}
+.hero-particle{position:absolute;border-radius:50%;pointer-events:none;background:var(--g);opacity:.08}
+@keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-30px) scale(1.05)}66%{transform:translate(-20px,20px) scale(.95)}}
+.hero-grid{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;position:relative;z-index:1}
+.hero-left{animation:heroIn 1s var(--eout) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(55,99,105,.1);border:1px solid rgba(55,99,105,.2);border-radius:50px;padding:6px 16px 6px 8px;font-size:12px;font-weight:700;color:var(--g);margin-bottom:20px}
+.hero-badge-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;animation:livePulse 2s ease infinite;display:inline-block;margin-right:6px}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}70%{box-shadow:0 0 0 10px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.hero h1{font-size:clamp(36px,5vw,56px);font-weight:900;color:var(--gd);letter-spacing:-1.2px;line-height:1.08;margin-bottom:16px}
+.hero h1 span{background:linear-gradient(135deg,var(--g),var(--goldd),var(--g));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;background-size:200% 200%;animation:gradientShift 3s ease infinite}
+@keyframes gradientShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero-typing{display:inline-block}
+.hero-typing .cursor{display:inline-block;width:3px;height:1.1em;background:var(--g);margin-left:3px;animation:blink .8s step-end infinite;vertical-align:text-bottom}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero p{font-size:clamp(15px,1.4vw,18px);color:var(--text2);line-height:1.6;margin-bottom:28px;max-width:520px;font-weight:500}
+.hero-stats{display:flex;gap:24px;margin-bottom:32px}
+.hero-stat{text-align:center;position:relative}
+.hero-stat:not(:last-child)::after{content:'';position:absolute;right:-12px;top:50%;transform:translateY(-50%);width:1px;height:32px;background:var(--border)}
+.hero-stat-val{font-size:26px;font-weight:900;color:var(--g);letter-spacing:-.5px}
+.hero-stat-lbl{font-size:11px;color:var(--text3);font-weight:600;margin-top:2px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;padding:16px 32px;border-radius:14px;font-size:15px;font-weight:800;box-shadow:0 4px 0 var(--gd),0 8px 24px rgba(55,99,105,.3);transition:all .15s var(--ease);position:relative;overflow:hidden;isolation:isolate}
+.btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.12),transparent 60%);pointer-events:none;z-index:-1}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--gd),0 12px 32px rgba(55,99,105,.35)}
+.btn-primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--gd),0 3px 10px rgba(55,99,105,.2)}
+.btn-primary i{font-size:16px}
+.btn-secondary{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--g);padding:16px 28px;border-radius:14px;font-size:15px;font-weight:800;border:2px solid rgba(55,99,105,.2);box-shadow:0 4px 0 rgba(55,99,105,.1),0 6px 18px rgba(55,99,105,.08);transition:all .15s var(--ease)}
+.btn-secondary:hover{transform:translateY(-3px);border-color:var(--g);box-shadow:0 6px 0 rgba(55,99,105,.12),0 10px 24px rgba(55,99,105,.12)}
+.btn-secondary:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(55,99,105,.08),0 2px 6px rgba(55,99,105,.05)}
+.btn-secondary .fa-whatsapp{color:#22c55e}
+.btn-gold{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#e2c275,#d4a853);color:#3d2d0e;padding:16px 28px;border-radius:14px;font-size:15px;font-weight:800;box-shadow:0 4px 0 #9e7830,0 8px 24px rgba(212,168,83,.3);transition:all .15s var(--ease)}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 6px 0 #9e7830,0 12px 32px rgba(212,168,83,.35)}
+.btn-gold:active{transform:translateY(3px);box-shadow:0 1px 0 #9e7830,0 3px 10px rgba(212,168,83,.2)}
+.hero-right{position:relative;display:flex;justify-content:center;align-items:center;animation:heroIn 1s var(--eout) .2s both;perspective:1000px}
+.hero-logo-wrap{position:relative;display:flex;justify-content:center;align-items:center;width:100%;max-width:460px;aspect-ratio:575/462}
+.hero-logo-wrap::before{content:'';position:absolute;inset:-20px;border-radius:40px;background:conic-gradient(from 0deg,transparent,var(--g),transparent,var(--gold),transparent,var(--gm),transparent);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:logoSpin 6s linear infinite;opacity:0;transition:opacity .6s}
+.hero-logo-wrap:hover::before{opacity:1}
+@keyframes logoSpin{to{transform:rotate(360deg)}}
+.hero-logo-wrap::after{content:'';position:absolute;inset:-10px;border-radius:32px;background:radial-gradient(ellipse at center,rgba(55,99,105,.15),transparent 70%);opacity:0;transition:opacity .5s;filter:blur(20px)}
+.hero-logo-wrap:hover::after{opacity:1}
+.hero-logo{position:relative;width:100%;height:100%;border-radius:28px;overflow:hidden;box-shadow:0 20px 60px rgba(29,65,71,.15),0 8px 24px rgba(29,65,71,.08);border:2px solid rgba(55,99,105,.12);transition:all .5s var(--eout);background:var(--card);display:flex;align-items:center;justify-content:center;padding:12px}
+.hero-logo:hover{transform:scale(1.03) translateY(-4px);box-shadow:0 30px 80px rgba(29,65,71,.2),0 0 40px rgba(55,99,105,.1);border-color:rgba(55,99,105,.25)}
+.hero-logo img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .6s var(--eout);filter:saturate(1.1)}
+.hero-logo:hover img{transform:scale(1.06)}
+.hero-logo-glow{position:absolute;inset:0;border-radius:28px;background:linear-gradient(135deg,rgba(55,99,105,.06),transparent 50%,rgba(212,168,83,.06));pointer-events:none;opacity:0;transition:opacity .5s}
+.hero-logo:hover .hero-logo-glow{opacity:1}
+.hero-logo-shine{position:absolute;inset:0;border-radius:28px;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.25) 45%,transparent 60%);pointer-events:none;transform:translateX(-100%);transition:transform .6s}
+.hero-logo:hover .hero-logo-shine{transform:translateX(100%)}
+
+/* ── SECTION COMMON ── */
+.section{padding:90px 20px;max-width:1200px;margin:0 auto}
+.section-header{text-align:center;margin-bottom:50px}
+.section-label{display:inline-flex;align-items:center;gap:6px;background:rgba(55,99,105,.1);border:1px solid rgba(55,99,105,.18);border-radius:50px;padding:6px 16px;font-size:11px;font-weight:800;color:var(--g);text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+.section-title{font-size:clamp(28px,3.5vw,40px);font-weight:900;color:var(--gd);letter-spacing:-.8px;line-height:1.1;margin-bottom:12px}
+.section-sub{font-size:16px;color:var(--text3);font-weight:500;max-width:600px;margin:0 auto;line-height:1.5}
+
+/* ── RATES ── */
+.rates-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.rate-card{background:var(--card);border-radius:16px;padding:20px 14px 16px;text-align:center;border:1.5px solid var(--bsoft);box-shadow:0 2px 0 rgba(55,99,105,.06),0 4px 14px rgba(55,99,105,.04);transition:all .25s var(--eout);position:relative;overflow:hidden;cursor:default}
+.rate-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--g),var(--gold));opacity:0;transition:opacity .3s}
+.rate-card:hover{transform:translateY(-6px);border-color:rgba(55,99,105,.2);box-shadow:0 6px 0 rgba(55,99,105,.08),0 14px 32px rgba(55,99,105,.12)}
+.rate-card:hover::before{opacity:1}
+.rate-icon{font-size:24px;margin-bottom:8px;display:block;opacity:.6}
+.rate-name{font-size:12px;font-weight:800;color:var(--text2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.rate-divider{width:30px;height:2px;background:var(--border);margin:0 auto 10px;border-radius:4px}
+.rate-card:hover .rate-divider{background:var(--g);width:40px;transition:all .3s}
+.rate-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;font-size:13px}
+.rate-label{font-weight:600;color:var(--text2)}
+.rate-val{font-weight:900;color:var(--g);font-variant-numeric:tabular-nums}
+.rate-val.high{color:var(--goldd);font-size:15px;position:relative}
+.rate-val.high::after{content:'🔥';font-size:10px;margin-left:3px}
+.rate-featured{border-color:rgba(212,168,83,.3);background:linear-gradient(160deg,#fff,#fdf8ed);box-shadow:0 2px 0 rgba(212,168,83,.15),0 6px 20px rgba(212,168,83,.1)}
+.rate-featured .rate-name{color:var(--goldd)}
+.rate-featured::before{opacity:1;background:linear-gradient(90deg,var(--gold),#e2c275)}
+.rate-badge{position:absolute;top:8px;right:8px;background:linear-gradient(135deg,var(--gold),#e2c275);color:#3d2d0e;font-size:8px;font-weight:900;padding:3px 8px;border-radius:10px;letter-spacing:.3px;animation:badgePulse 2s ease infinite}
+@keyframes badgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+/* ── FEATURES ── */
+.features-bg{background:linear-gradient(160deg,var(--gd),#142f33,var(--g))}
+.features-bg .section-label{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.15);color:rgba(255,255,255,.8)}
+.features-bg .section-title{color:#fff}
+.features-bg .section-sub{color:rgba(255,255,255,.55)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.feature-card{background:rgba(255,255,255,.06);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:28px 22px;transition:all .35s var(--eout);position:relative;overflow:hidden;cursor:default}
+.feature-card::after{content:'';position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,transparent 60%,rgba(255,255,255,.04));pointer-events:none}
+.feature-card:hover{transform:translateY(-8px);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.feature-card:hover .feature-icon{transform:scale(1.1) rotate(-5deg)}
+.feature-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px;transition:all .3s var(--eout)}
+.feature-icon.gold{background:rgba(212,168,83,.15);color:var(--goldl)}
+.feature-icon.green{background:rgba(34,197,94,.15);color:#86efac}
+.feature-icon.teal{background:rgba(55,99,105,.15);color:#a9d6db}
+.feature-icon.blue{background:rgba(59,130,246,.15);color:#93c5fd}
+.feature-title{font-size:17px;font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:-.2px}
+.feature-desc{font-size:13px;color:rgba(255,255,255,.55);line-height:1.55;font-weight:500}
+
+/* ── WINNER LIST ── */
+.winners-bg{background:linear-gradient(160deg,#0e1c1e,#162f33)}
+.winners-bg .section-label{background:rgba(212,168,83,.12);border-color:rgba(212,168,83,.2);color:var(--goldl)}
+.winners-bg .section-title{color:#fff}
+.winners-bg .section-sub{color:rgba(255,255,255,.5)}
+.winners-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.winner-card{background:rgba(255,255,255,.05);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px 16px;text-align:center;transition:all .3s var(--eout);position:relative;overflow:hidden;cursor:default}
+.winner-card:hover{transform:translateY(-5px) scale(1.02);background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.winner-card:hover .winner-amount{text-shadow:0 0 20px rgba(212,168,83,.3)}
+.winner-avatar{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--gold));display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:18px;font-weight:900;color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2);position:relative}
+.winner-avatar .winner-online{position:absolute;bottom:1px;right:1px;width:10px;height:10px;border-radius:50%;background:#22c55e;border:2px solid var(--gd);animation:livePulse 2s ease infinite}
+.winner-name{font-size:14px;font-weight:800;color:#fff;margin-bottom:3px}
+.winner-game{font-size:10px;font-weight:600;color:rgba(255,255,255,.4);margin-bottom:8px}
+.winner-amount{font-size:20px;font-weight:900;color:var(--goldl);font-variant-numeric:tabular-nums;transition:text-shadow .3s}
+.winner-badge{display:inline-block;margin-top:6px;font-size:8px;font-weight:800;padding:2px 8px;border-radius:20px;background:rgba(34,197,94,.15);color:#86efac;letter-spacing:.5px}
+.winner-card:nth-child(1) .winner-avatar{box-shadow:0 0 0 3px var(--gold),0 4px 0 rgba(0,0,0,.2)}
+.winner-card:nth-child(1) .winner-amount{color:#e2c275;font-size:22px}
+.winner-ticker{overflow:hidden;position:relative;height:40px;margin-bottom:30px}
+.winner-ticker-track{display:flex;animation:tickerScroll 20s linear infinite;white-space:nowrap}
+.winner-ticker-track:hover{animation-play-state:paused}
+@keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{display:inline-flex;align-items:center;gap:10px;padding:8px 20px;margin:0 6px;background:rgba(255,255,255,.06);border-radius:50px;border:1px solid rgba(255,255,255,.08);flex-shrink:0;font-size:13px;font-weight:600;color:rgba(255,255,255,.7)}
+.ticker-item strong{color:var(--goldl);font-weight:800}
+
+/* ── TRUST SECTION ── */
+.trust-section{overflow:hidden;position:relative}
+.trust-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px}
+.trust-card{text-align:center;padding:32px 16px 28px;background:var(--card);border-radius:18px;border:1.5px solid var(--bsoft);box-shadow:0 2px 0 rgba(55,99,105,.06),0 4px 14px rgba(55,99,105,.04);transition:all .25s var(--eout);cursor:default;position:relative}
+.trust-card:hover{transform:translateY(-6px);border-color:rgba(55,99,105,.2);box-shadow:0 6px 0 rgba(55,99,105,.08),0 14px 32px rgba(55,99,105,.1)}
+.trust-ring-wrap{position:relative;width:100px;height:100px;margin:0 auto 14px}
+.trust-ring-wrap canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.trust-ring{width:100px;height:100px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;position:relative;z-index:1}
+.trust-ring-bg{position:absolute;inset:0;border-radius:50%;background:var(--gl);z-index:0}
+.trust-card:hover .trust-ring-wrap{transform:scale(1.06);transition:transform .3s var(--eout)}
+.trust-val{font-size:26px;font-weight:900;color:var(--gd);letter-spacing:-.5px;font-variant-numeric:tabular-nums;margin-bottom:2px}
+.trust-lbl{font-size:12px;color:var(--text3);font-weight:600}
+.trust-glow{position:absolute;width:200px;height:200px;border-radius:50%;filter:blur(60px);opacity:.04;pointer-events:none}
+
+/* ── DOWNLOAD APP ── */
+.download-bg{background:linear-gradient(160deg,#ecf2f2,#f6f9f9)}
+.download-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.download-phone{position:relative;display:flex;justify-content:center;perspective:800px}
+.phone-mockup{width:260px;height:520px;background:linear-gradient(160deg,#0e1c1e,#1d4147);border-radius:36px;padding:10px;border:3px solid rgba(255,255,255,.1);box-shadow:0 20px 60px rgba(29,65,71,.2),0 0 0 8px rgba(55,99,105,.08);transform:rotateY(6deg) rotateX(3deg);transition:transform .4s var(--eout);position:relative}
+.phone-mockup:hover{transform:rotateY(0deg) rotateX(0deg)}
+.phone-notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:24px;background:#0e1c1e;border-radius:0 0 16px 16px;z-index:2}
+.phone-screen{width:100%;height:100%;background:linear-gradient(160deg,#376369,#1d4147);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;padding:16px 12px;position:relative}
+.phone-screen::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");pointer-events:none;opacity:.5}
+.phone-status{display:flex;justify-content:space-between;color:rgba(255,255,255,.6);font-size:9px;font-weight:600;margin-bottom:16px;position:relative;z-index:1}
+.phone-logo{font-size:14px;font-weight:900;color:#fff;text-align:center;margin:12px 0 8px;position:relative;z-index:1}
+.phone-logo span{color:var(--goldl)}
+.phone-bal{background:rgba(255,255,255,.1);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;color:#fff;font-size:11px;font-weight:700;margin-bottom:12px;position:relative;z-index:1}
+.phone-bal span{color:var(--goldl)}
+.phone-market{background:rgba(255,255,255,.06);border-radius:10px;padding:8px 10px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.phone-mkt-name{font-size:10px;font-weight:700;color:rgba(255,255,255,.8)}
+.phone-mkt-result{font-size:11px;font-weight:900;color:var(--goldl);font-family:'JetBrains Mono',monospace}
+.phone-bottom-nav{display:flex;justify-content:space-around;margin-top:auto;padding-top:10px;position:relative;z-index:1}
+.phone-nav-icon{color:rgba(255,255,255,.4);font-size:14px;transition:color .2s}
+.phone-nav-icon.active{color:var(--goldl)}
+.download-info{padding:10px 0}
+.download-info h2{font-size:clamp(28px,3vw,38px);font-weight:900;color:var(--gd);letter-spacing:-.8px;line-height:1.1;margin-bottom:12px}
+.download-info p{font-size:15px;color:var(--text2);line-height:1.6;margin-bottom:20px}
+.download-steps{display:flex;flex-direction:column;gap:10px;margin-bottom:24px}
+.download-step{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card);border-radius:12px;border:1px solid var(--bsoft);box-shadow:0 1px 4px rgba(55,99,105,.04);transition:all .2s}
+.download-step:hover{transform:translateX(6px);border-color:rgba(55,99,105,.2)}
+.download-step-num{width:28px;height:28px;border-radius:50%;background:var(--gl);color:var(--g);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0}
+.download-step-text{font-size:13px;font-weight:600;color:var(--text)}
+.download-files-title{font-size:13px;font-weight:800;color:var(--gd);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.download-files{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.download-file-card{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--card);border-radius:12px;border:1px solid var(--bsoft);transition:all .2s var(--eout);cursor:pointer}
+.download-file-card:hover{transform:translateX(6px);border-color:var(--g);box-shadow:0 4px 16px rgba(55,99,105,.1)}
+.download-file-card:active{transform:scale(.98)}
+.df-icon{width:36px;height:36px;border-radius:10px;background:var(--gl);display:flex;align-items:center;justify-content:center;color:var(--g);font-size:16px;flex-shrink:0}
+.download-file-card:hover .df-icon{background:var(--g);color:#fff;transition:all .2s}
+.df-info{flex:1;min-width:0}
+.df-name{font-size:13px;font-weight:800;color:var(--text)}
+.df-meta{font-size:11px;color:var(--text3);font-weight:500;margin-top:1px}
+.df-btn{width:32px;height:32px;border-radius:50%;background:var(--gl);display:flex;align-items:center;justify-content:center;color:var(--g);font-size:12px;flex-shrink:0;transition:all .2s}
+.download-file-card:hover .df-btn{background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;transform:scale(1.1)}
+.ios-install{background:var(--gl);border-radius:14px;padding:16px 18px;margin-top:16px;border:1px solid rgba(55,99,105,.12)}
+.ios-install-title{font-size:12px;font-weight:800;color:var(--g);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.ios-install ol{padding-left:18px;font-size:12px;color:var(--text2);line-height:1.7;font-weight:500}
+.ios-install ol li::marker{color:var(--g);font-weight:700}
+
+/* ── LIVE RESULTS TICKER ── */
+.live-ticker-bar{background:linear-gradient(90deg,var(--gd),var(--g),var(--gd));padding:10px 0;overflow:hidden;position:relative;white-space:nowrap}
+.live-ticker-bar::before{content:'⚡ LIVE';position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--gd),transparent);padding:0 40px 0 16px;display:flex;align-items:center;font-size:11px;font-weight:900;color:var(--goldl);z-index:2;letter-spacing:1px}
+.live-ticker-track{display:inline-block;animation:tickerScroll 30s linear infinite;padding-left:100px}
+.live-ticker-track:hover{animation-play-state:paused}
+.live-ticker-item{display:inline-flex;align-items:center;gap:14px;margin:0 16px;color:rgba(255,255,255,.85);font-size:12px;font-weight:600}
+.live-ticker-item .sep{color:rgba(255,255,255,.25)}
+.live-ticker-item strong{color:#fff;font-weight:800}
+.live-ticker-item .result-num{color:var(--goldl);font-weight:900;font-family:'JetBrains Mono',monospace}
+
+/* ── HOW TO PLAY ── */
+.htp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;position:relative}
+.htp-connector{display:none;position:absolute;top:44px;left:calc(12.5% + 40px);right:calc(12.5% + 40px);height:2px;background:linear-gradient(90deg,var(--g),var(--gold),var(--g));opacity:.25}
+@media(min-width:900px){.htp-connector{display:block}}
+.htp-step{text-align:center;position:relative;animation:htpIn .5s var(--eout) both}
+.htp-step:nth-child(2){animation-delay:.12s}
+.htp-step:nth-child(3){animation-delay:.24s}
+.htp-step:nth-child(4){animation-delay:.36s}
+@keyframes htpIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.htp-num{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 4px 0 var(--gd),0 8px 20px rgba(55,99,105,.25);position:relative;z-index:1;transition:transform .3s var(--eout)}
+.htp-step:hover .htp-num{transform:scale(1.1);box-shadow:0 6px 0 var(--gd),0 12px 28px rgba(55,99,105,.3)}
+.htp-title{font-size:16px;font-weight:800;color:var(--gd);margin-bottom:6px}
+.htp-desc{font-size:13px;color:var(--text3);line-height:1.45;font-weight:500}
+
+/* ── FAQ ── */
+.faq-list{max-width:700px;margin:0 auto}
+.faq-item{border:1.5px solid var(--bsoft);border-radius:14px;margin-bottom:10px;overflow:hidden;background:var(--card);transition:all .25s var(--eout)}
+.faq-item.open{border-color:rgba(55,99,105,.25);box-shadow:0 4px 20px rgba(55,99,105,.06)}
+.faq-q{width:100%;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;font-size:14.5px;font-weight:700;color:var(--text);background:none;cursor:pointer;text-align:left;transition:color .2s;gap:12px}
+.faq-item.open .faq-q{color:var(--g)}
+.faq-q i{font-size:13px;color:var(--text3);transition:all .3s var(--eout);flex-shrink:0}
+.faq-item.open .faq-q i{transform:rotate(180deg);color:var(--g)}
+.faq-a{padding:0 20px;max-height:0;overflow:hidden;transition:all .35s var(--eout)}
+.faq-item.open .faq-a{max-height:300px;padding:0 20px 16px}
+.faq-a p{font-size:13px;color:var(--text2);line-height:1.6;font-weight:500}
+.faq-contact{margin-top:30px;text-align:center;padding:28px;background:var(--gl);border-radius:18px;border:1px solid rgba(55,99,105,.12)}
+.faq-contact p{font-size:14px;font-weight:700;color:var(--text);margin-bottom:14px}
+.faq-contact-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.faq-contact-btn{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:50px;font-size:13px;font-weight:700;transition:all .15s}
+.faq-contact-btn:hover{transform:translateY(-2px)}
+.faq-contact-btn:active{transform:scale(.96)}
+.faq-contact-btn.tg{background:#229ED9;color:#fff;box-shadow:0 4px 14px rgba(34,158,217,.3)}
+.faq-contact-btn.wa{background:#25D366;color:#fff;box-shadow:0 4px 14px rgba(37,211,102,.3)}
+
+/* ── FOOTER ── */
+footer{background:linear-gradient(160deg,var(--gd),#0a181a);padding:60px 20px 30px;color:rgba(255,255,255,.6)}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand .nav-logo{margin-bottom:12px}
+.footer-brand p{font-size:13px;line-height:1.6;font-weight:500;max-width:300px}
+.footer-col-title{font-size:12px;font-weight:800;color:#fff;text-transform:uppercase;letter-spacing:.8px;margin-bottom:16px}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:13px;font-weight:500;transition:all .2s;width:fit-content}
+.footer-links a:hover{color:var(--goldl);transform:translateX(4px)}
+.footer-social{display:flex;gap:10px;margin-top:16px}
+.footer-social a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:16px;transition:all .25s}
+.footer-social a:hover{background:var(--g);color:#fff;border-color:var(--g);transform:translateY(-3px)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.06);padding-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;max-width:1200px;margin:0 auto}
+.footer-bottom p{font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+.footer-bottom-links{display:flex;gap:16px}
+.footer-bottom-links a{font-size:12px;font-weight:500;transition:color .2s}
+.footer-bottom-links a:hover{color:var(--goldl)}
+.footer-18{display:flex;align-items:center;gap:8px;font-size:11px;color:rgba(255,255,255,.35);margin-top:10px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+.hero-grid{grid-template-columns:1fr;gap:30px;text-align:center}
+.hero p{margin:0 auto 28px}
+.hero-stats{justify-content:center}
+.hero-stats .hero-stat:not(:last-child)::after{display:none}
+.hero-btns{justify-content:center}
+.hero-right{display:flex;justify-content:center;margin-top:10px}
+.hero-right .hero-logo-wrap{max-width:320px}
+.download-grid{grid-template-columns:1fr;text-align:center}
+.download-phone{display:none}
+.footer-grid{grid-template-columns:1fr 1fr;gap:30px}
+}
+@media(max-width:600px){
+nav{padding:10px 16px}
+.nav-links{display:none;position:fixed;inset:0;background:rgba(246,249,249,.98);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);flex-direction:column;justify-content:center;align-items:center;gap:24px;z-index:10000;overflow-y:auto;padding:80px 24px 40px}
+.nav-links.open{display:flex}
+.nav-links a{font-size:20px;font-weight:700}
+.hamburger{display:flex;padding:8px;margin:-8px}
+.hero{padding:80px 16px 40px}
+.hero h1{font-size:30px}
+.hero-stats{flex-wrap:wrap;gap:16px}
+.rates-grid{grid-template-columns:repeat(2,1fr)}
+.features-grid{grid-template-columns:1fr}
+.winners-grid{grid-template-columns:1fr 1fr}
+.trust-grid{grid-template-columns:1fr 1fr}
+.htp-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr;gap:24px}
+.footer-bottom{flex-direction:column;text-align:center}
+.live-ticker-bar::before{display:none}
+.live-ticker-track{padding-left:16px}
+.sticky-btn span{display:none}
+}
+@media(max-width:380px){
+.rates-grid{grid-template-columns:1fr}
+.winners-grid{grid-template-columns:1fr}
+.trust-grid{grid-template-columns:1fr}
+}
+
+/* ── UTILITY ── */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s var(--eout),transform .6s var(--eout)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.count-up{display:inline-block;font-variant-numeric:tabular-nums}
+
+/* ── STAGGER GRID REVEAL ── */
+.stagger-children > *{opacity:0;transform:translateY(20px);transition:opacity .5s var(--eout),transform .5s var(--eout)}
+.stagger-children.reveal > *{opacity:0;transform:translateY(20px)}
+.stagger-children.visible > *:nth-child(1){transition-delay:0ms}
+.stagger-children.visible > *:nth-child(2){transition-delay:60ms}
+.stagger-children.visible > *:nth-child(3){transition-delay:120ms}
+.stagger-children.visible > *:nth-child(4){transition-delay:180ms}
+.stagger-children.visible > *:nth-child(5){transition-delay:240ms}
+.stagger-children.visible > *:nth-child(6){transition-delay:300ms}
+.stagger-children.visible > *:nth-child(7){transition-delay:360ms}
+.stagger-children.visible > *:nth-child(8){transition-delay:420ms}
+.stagger-children.visible > *{opacity:1;transform:translateY(0)}
+
+/* ── CONFETTI ── */
+.confetti-container{position:fixed;inset:0;pointer-events:none;z-index:99999;overflow:hidden}
+.confetti-piece{position:absolute;width:8px;height:8px;top:-10px;animation:confettiFall linear forwards}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+/* ── CUSTOM SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--text3)}
+
+/* ── MAGNETIC HOVER ── */
+.magnetic{position:relative;display:inline-block;transition:transform .2s var(--eout)}
+
+/* ── GLOW CARD ── */
+.glow-card{position:relative}
+.glow-card::before{content:'';position:absolute;inset:-2px;border-radius:inherit;background:linear-gradient(135deg,var(--g),transparent,var(--gold));opacity:0;transition:opacity .4s;z-index:-1;pointer-events:none}
+.glow-card:hover::before{opacity:.25}
+</style>
+</head>
+<body>
+
+<!-- STICKY ACTION BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <a href="https://www.upload-apk.com/LHKk5a1K9KvdTcI" target="_blank" rel="noopener" class="sticky-btn primary"><i class="fa-solid fa-download"></i> <span>Download</span></a>
+  <a href="https://wa.me/918302448324" class="sticky-btn whatsapp"><i class="fa-brands fa-whatsapp"></i> <span>WhatsApp</span></a>
+  <a href="tel:+918302448324" class="sticky-btn gold"><i class="fa-solid fa-phone"></i> <span>Call Now</span></a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo"><img src="https://i.postimg.cc/mrTGQ99h/Screenshot-2026-07-09-185638.png" alt="Mira 555"></div>
+  <div class="nav-links" id="navLinks">
+    <a href="#rates">Rates</a>
+    <a href="#features">Features</a>
+    <a href="#winners">Winners</a>
+    <a href="#howtoplay">How to Play</a>
+    <a href="https://www.upload-apk.com/LHKk5a1K9KvdTcI" target="_blank" rel="noopener">Download</a>
+    <a href="#faq">FAQ</a>
+    <a href="tel:+918302448324" class="nav-cta"><i class="fa-solid fa-phone"></i> Contact</a>
+  </div>
+  <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+  </div>
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-badge"><span class="hero-badge-dot"></span> Trusted by 50,000+ Players</div>
+      <h1>India's <span>#1 Premium</span><br><span class="hero-typing" id="heroType"></span><span class="cursor">|</span></h1>
+      <p>Welcome to Mira 555 — the most trusted and secure Satta Matka platform. Play your favourite games, get instant results, and win big every day.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-val"><span class="count-up" data-target="50000">0</span>+</div><div class="hero-stat-lbl">Happy Players</div></div>
+        <div class="hero-stat"><div class="hero-stat-val">₹<span class="count-up" data-target="5">0</span>L+</div><div class="hero-stat-lbl">Daily Winnings</div></div>
+        <div class="hero-stat"><div class="hero-stat-val"><span class="count-up" data-target="99">0</span>%</div><div class="hero-stat-lbl">Payout Ratio</div></div>
+      </div>
+      <div class="hero-btns">
+      <a href="https://www.upload-apk.com/LHKk5a1K9KvdTcI" target="_blank" rel="noopener" class="btn-primary ripple"><i class="fa-solid fa-download"></i> Download APK</a>
+      <a href="https://wa.me/918302448324" class="btn-secondary ripple"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        <a href="tel:+918302448324" class="btn-gold ripple"><i class="fa-solid fa-phone"></i> Call Now</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-logo-wrap">
+        <div class="hero-logo">
+          <img src="https://i.postimg.cc/mrTGQ99h/Screenshot-2026-07-09-185638.png" alt="Mira 555">
+          <div class="hero-logo-glow"></div>
+          <div class="hero-logo-shine"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE RESULTS TICKER -->
+<div class="live-ticker-bar">
+  <div class="live-ticker-track" id="tickerTrack">
+    <span class="live-ticker-item"><strong>MILAN MORNING</strong> <span class="sep">|</span> <span class="result-num">236-1*-***</span></span>
+    <span class="live-ticker-item"><strong>TIME BAZAR</strong> <span class="sep">|</span> <span class="result-num">490-85-259</span></span>
+    <span class="live-ticker-item"><strong>KALYAN</strong> <span class="sep">|</span> <span class="result-num">178-96-360</span></span>
+    <span class="live-ticker-item"><strong>MAIN BAZAR</strong> <span class="sep">|</span> <span class="result-num">***-**-***</span></span>
+    <span class="live-ticker-item"><strong>RAJDHANI DAY</strong> <span class="sep">|</span> <span class="result-num">689-34-215</span></span>
+    <span class="live-ticker-item"><strong>MADHUR DAY</strong> <span class="sep">|</span> <span class="result-num">450-12-789</span></span>
+    <span class="live-ticker-item"><strong>SRIDEVI</strong> <span class="sep">|</span> <span class="result-num">***-**-***</span></span>
+    <span class="live-ticker-item"><strong>STAR TARA NIGHT</strong> <span class="sep">|</span> <span class="result-num">570-88-243</span></span>
+  </div>
+</div>
+
+<!-- RATES -->
+<section class="section" id="rates">
+  <div class="section-header reveal">
+    <div class="section-label"><i class="fa-solid fa-trophy"></i> Game Rates</div>
+    <h2 class="section-title">Best Winning Rates in the Market</h2>
+    <p class="section-sub">Industry-leading payouts on every bet. Minimum bet starts from just ₹5.</p>
+  </div>
+  <div class="rates-grid reveal stagger-children">
+    <div class="rate-card rate-featured glow-card">
+      <div class="rate-badge">BEST</div>
+      <span class="rate-icon">🎯</span>
+      <div class="rate-name">Single Ank</div>
+      <div class="rate-divider"></div>
+      <div class="rate-row"><span class="rate-label">Bet</span><span class="rate-val">₹10</span></div>
+      <div class="rate-row"><span class="rate-label">Win</span><span class="rate-val high">₹95</span></div>
+    </div>
+    <div class="rate-card glow-card">
+      <span class="rate-icon">🔢</span>
+      <div class="rate-name">Jodi</div>
+      <div class="rate-divider"></div>
+      <div class="rate-row"><span class="rate-label">Bet</span><span class="rate-val">₹10</span></div>
+      <div class="rate-row"><span class="rate-label">Win</span><span class="rate-val high">₹950</span></div>
+    </div>
+    <div class="rate-card glow-card">
+      <span class="rate-icon">📊</span>
+      <div class="rate-name">Single Pana</div>
+      <div class="rate-divider"></div>
+      <div class="rate-row"><span class="rate-label">Bet</span><span class="rate-val">₹10</span></div>
+      <div class="rate-row"><span class="rate-label">Win</span><span class="rate-val high">₹1,500</span></div>
+    </div>
+    <div class="rate-card glow-card">
+      <span class="rate-icon">📈</span>
+      <div class="rate-name">Double Pana</div>
+      <div class="rate-divider"></div>
+      <div class="rate-row"><span class="rate-label">Bet</span><span class="rate-val">₹10</span></div>
+      <div class="rate-row"><span class="rate-label">Win</span><span class="rate-val high">₹3,000</span></div>
+    </div>
+    <div class="rate-card glow-card">
+      <span class="rate-icon">💎</span>
+      <div class="rate-name">Triple Pana</div>
+      <div class="rate-divider"></div>
+      <div class="rate-row"><span class="rate-label">Bet</span><span class="rate-val">₹10</span></div>
+      <div class="rate-row"><span class="rate-label">Win</span><span class="rate-val high">₹6,000</span></div>
+    </div>
+    <div class="rate-card glow-card">
+      <span class="rate-icon">🏆</span>
+      <div class="rate-name">Half Sangam</div>
+      <div class="rate-divider"></div>
+      <div class="rate-row"><span class="rate-label">Bet</span><span class="rate-val">₹10</span></div>
+      <div class="rate-row"><span class="rate-label">Win</span><span class="rate-val high">₹12,000</span></div>
+    </div>
+    <div class="rate-card rate-featured glow-card">
+      <div class="rate-badge">TOP</div>
+      <span class="rate-icon">👑</span>
+      <div class="rate-name">Full Sangam</div>
+      <div class="rate-divider"></div>
+      <div class="rate-row"><span class="rate-label">Bet</span><span class="rate-val">₹10</span></div>
+      <div class="rate-row"><span class="rate-label">Win</span><span class="rate-val high">₹1,20,000</span></div>
+    </div>
+    <div class="rate-card glow-card">
+      <span class="rate-icon">⭐</span>
+      <div class="rate-name">Jackpot Jodi</div>
+      <div class="rate-divider"></div>
+      <div class="rate-row"><span class="rate-label">Bet</span><span class="rate-val">₹10</span></div>
+      <div class="rate-row"><span class="rate-label">Win</span><span class="rate-val high">₹1,000</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-bg" id="features">
+  <div class="section">
+    <div class="section-header reveal">
+      <div class="section-label"><i class="fa-solid fa-star"></i> Premium Features</div>
+      <h2 class="section-title">Why Mira 555?</h2>
+      <p class="section-sub">Experience the most trusted and feature-rich matka platform in India</p>
+    </div>
+    <div class="features-grid reveal stagger-children">
+      <div class="feature-card glow-card">
+        <div class="feature-icon gold"><i class="fa-solid fa-bolt"></i></div>
+        <div class="feature-title">Instant Deposit & Withdraw</div>
+        <div class="feature-desc">Lightning-fast UPI deposits and withdrawals processed within minutes. Zero hidden charges.</div>
+      </div>
+      <div class="feature-card glow-card">
+        <div class="feature-icon green"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="feature-title">100% Secure Platform</div>
+        <div class="feature-desc">Bank-grade 256-bit SSL encryption protecting your data and transactions at all times.</div>
+      </div>
+      <div class="feature-card glow-card">
+        <div class="feature-icon teal"><i class="fa-solid fa-clock"></i></div>
+        <div class="feature-title">Real-Time Results</div>
+        <div class="feature-desc">Live market updates with instant result declarations. Never miss a winning moment.</div>
+      </div>
+      <div class="feature-card glow-card">
+        <div class="feature-icon blue"><i class="fa-solid fa-headset"></i></div>
+        <div class="feature-title">24/7 Customer Support</div>
+        <div class="feature-desc">Dedicated support team available round the clock via WhatsApp, Telegram, and Phone.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WINNERS -->
+<section class="winners-bg" id="winners">
+  <div class="section">
+    <div class="section-header reveal">
+      <div class="section-label"><i class="fa-solid fa-crown"></i> Recent Winners</div>
+      <h2 class="section-title">Our Lucky Winners</h2>
+      <p class="section-sub">Real players, real winnings. Join them and become the next big winner!</p>
+    </div>
+
+    <!-- Ticker -->
+    <div class="winner-ticker reveal">
+      <div class="winner-ticker-track" id="winnerTicker">
+        <span class="ticker-item">🏆 <strong>Rahul S.</strong> won <strong>₹25,000</strong> on Full Sangam</span>
+        <span class="ticker-item">🏆 <strong>Priya M.</strong> won <strong>₹12,000</strong> on Half Sangam</span>
+        <span class="ticker-item">🏆 <strong>Amit K.</strong> won <strong>₹6,000</strong> on Triple Pana</span>
+        <span class="ticker-item">🏆 <strong>Sunita D.</strong> won <strong>₹3,000</strong> on Double Pana</span>
+        <span class="ticker-item">🏆 <strong>Vijay P.</strong> won <strong>₹95,000</strong> on Jackpot Jodi</span>
+        <span class="ticker-item">🏆 <strong>Neha R.</strong> won <strong>₹1,500</strong> on Single Pana</span>
+        <span class="ticker-item">🏆 <strong>Rajesh T.</strong> won <strong>₹12,000</strong> on Half Sangam</span>
+        <span class="ticker-item">🏆 <strong>Anjali S.</strong> won <strong>₹50,000</strong> on Full Sangam</span>
+      </div>
+    </div>
+
+    <div class="winners-grid reveal stagger-children">
+      <div class="winner-card glow-card">
+        <div class="winner-avatar">R<div class="winner-online"></div></div>
+        <div class="winner-name">Rahul S.</div>
+        <div class="winner-game">Full Sangam · 2 mins ago</div>
+        <div class="winner-amount">₹25,000</div>
+        <div class="winner-badge">★ Top Winner</div>
+      </div>
+      <div class="winner-card glow-card">
+        <div class="winner-avatar">P<div class="winner-online"></div></div>
+        <div class="winner-name">Priya M.</div>
+        <div class="winner-game">Half Sangam · 8 mins ago</div>
+        <div class="winner-amount">₹12,000</div>
+        <div class="winner-badge">◉ Live</div>
+      </div>
+      <div class="winner-card glow-card">
+        <div class="winner-avatar">A<div class="winner-online"></div></div>
+        <div class="winner-name">Amit K.</div>
+        <div class="winner-game">Triple Pana · 15 mins ago</div>
+        <div class="winner-amount">₹6,000</div>
+        <div class="winner-badge">◉ Live</div>
+      </div>
+      <div class="winner-card glow-card">
+        <div class="winner-avatar">S<div class="winner-online"></div></div>
+        <div class="winner-name">Sunita D.</div>
+        <div class="winner-game">Double Pana · 22 mins ago</div>
+        <div class="winner-amount">₹3,000</div>
+        <div class="winner-badge">◉ Live</div>
+      </div>
+      <div class="winner-card glow-card">
+        <div class="winner-avatar">V<div class="winner-online"></div></div>
+        <div class="winner-name">Vijay P.</div>
+        <div class="winner-game">Jackpot Jodi · 30 mins ago</div>
+        <div class="winner-amount">₹95,000</div>
+        <div class="winner-badge">★ Jackpot</div>
+      </div>
+      <div class="winner-card glow-card">
+        <div class="winner-avatar">N<div class="winner-online"></div></div>
+        <div class="winner-name">Neha R.</div>
+        <div class="winner-game">Single Pana · 45 mins ago</div>
+        <div class="winner-amount">₹1,500</div>
+        <div class="winner-badge">◉ Live</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST SECTION -->
+<section class="section trust-section" id="trust">
+  <div class="section-header reveal">
+    <div class="section-label"><i class="fa-solid fa-shield"></i> Why Trust Us</div>
+    <h2 class="section-title">Numbers Don't Lie</h2>
+    <p class="section-sub">Our track record speaks for itself. Join India's fastest-growing matka platform.</p>
+  </div>
+  <div class="trust-grid reveal stagger-children">
+    <div class="trust-card glow-card">
+      <div class="trust-ring-wrap">
+        <div class="trust-ring-bg"></div>
+        <canvas data-ring data-percent="92" data-color="#376369"></canvas>
+        <div class="trust-ring">92%</div>
+      </div>
+      <div class="trust-val">50,000+</div>
+      <div class="trust-lbl">Verified Players</div>
+    </div>
+    <div class="trust-card glow-card">
+      <div class="trust-ring-wrap">
+        <div class="trust-ring-bg"></div>
+        <canvas data-ring data-percent="98" data-color="#16a34a"></canvas>
+        <div class="trust-ring">98%</div>
+      </div>
+      <div class="trust-val">₹2Cr+</div>
+      <div class="trust-lbl">Total Payouts</div>
+    </div>
+    <div class="trust-card glow-card">
+      <div class="trust-ring-wrap">
+        <div class="trust-ring-bg"></div>
+        <canvas data-ring data-percent="85" data-color="#d4a853"></canvas>
+        <div class="trust-ring">85%</div>
+      </div>
+      <div class="trust-val">4.8★</div>
+      <div class="trust-lbl">App Rating</div>
+    </div>
+    <div class="trust-card glow-card">
+      <div class="trust-ring-wrap">
+        <div class="trust-ring-bg"></div>
+        <canvas data-ring data-percent="99" data-color="#3b82f6"></canvas>
+        <div class="trust-ring">99%</div>
+      </div>
+      <div class="trust-val">99.9%</div>
+      <div class="trust-lbl">Uptime Guarantee</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO PLAY -->
+<section class="section" id="howtoplay" style="background:var(--bgsec);border-radius:40px;margin:0 20px;padding:70px 20px">
+  <div class="section-header reveal">
+    <div class="section-label"><i class="fa-solid fa-circle-play"></i> How to Play</div>
+    <h2 class="section-title">Get Started in 4 Simple Steps</h2>
+    <p class="section-sub">Start your winning journey with Mira 555 in just a few minutes</p>
+  </div>
+  <div class="htp-grid reveal stagger-children">
+    <div class="htp-connector"></div>
+    <div class="htp-step">
+      <div class="htp-num"><i class="fa-solid fa-download"></i></div>
+      <div class="htp-title">Download App</div>
+      <div class="htp-desc">Get our app from the official website or direct APK download link.</div>
+    </div>
+    <div class="htp-step">
+      <div class="htp-num"><i class="fa-solid fa-user-plus"></i></div>
+      <div class="htp-title">Create Account</div>
+      <div class="htp-desc">Register with your mobile number and set up your account securely.</div>
+    </div>
+    <div class="htp-step">
+      <div class="htp-num"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+      <div class="htp-title">Add Funds</div>
+      <div class="htp-desc">Deposit money via UPI, QR code, or bank transfer. Instant credit.</div>
+    </div>
+    <div class="htp-step">
+      <div class="htp-num"><i class="fa-solid fa-gamepad"></i></div>
+      <div class="htp-title">Select & Play</div>
+      <div class="htp-desc">Choose your game, place your bets, and start winning instantly.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DOWNLOAD APP -->
+<section class="section download-bg" id="download">
+  <div class="section-header reveal">
+    <div class="section-label"><i class="fa-solid fa-mobile-screen"></i> Download App</div>
+    <h2 class="section-title">Get the Mira 555 App</h2>
+    <p class="section-sub">Download India's best Matka application and start playing today.</p>
+  </div>
+  <div class="download-grid reveal">
+    <div class="download-phone">
+      <div class="phone-mockup">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="phone-status"><span>9:41</span><span>📶 🔋</span></div>
+          <div class="phone-logo">Mira<span>555</span></div>
+          <div class="phone-bal"><span>Balance</span><span>₹ 22,450</span></div>
+          <div class="phone-market"><span class="phone-mkt-name">MILAN MORNING</span><span class="phone-mkt-result">236-1*-***</span></div>
+          <div class="phone-market"><span class="phone-mkt-name">TIME BAZAR</span><span class="phone-mkt-result">490-85-259</span></div>
+          <div class="phone-market"><span class="phone-mkt-name">KALYAN</span><span class="phone-mkt-result">178-96-360</span></div>
+          <div class="phone-market"><span class="phone-mkt-name">RAJDHANI NIGHT</span><span class="phone-mkt-result">***-**-***</span></div>
+          <div class="phone-bottom-nav">
+            <span class="phone-nav-icon active"><i class="fa-solid fa-house"></i></span>
+            <span class="phone-nav-icon"><i class="fa-solid fa-receipt"></i></span>
+            <span class="phone-nav-icon"><i class="fa-solid fa-building-columns"></i></span>
+            <span class="phone-nav-icon"><i class="fa-solid fa-user"></i></span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="download-info">
+      <h2>Play Up to Lakhs Daily</h2>
+      <p>Safe, Secure &amp; Fast — Mira 555 is the most trusted matka platform in India. Download now and start winning!</p>
+      <div class="download-steps">
+        <div class="download-step"><span class="download-step-num">1</span><span class="download-step-text">Download the APK from our official website</span></div>
+        <div class="download-step"><span class="download-step-num">2</span><span class="download-step-text">Allow "Install from Unknown Sources" in settings</span></div>
+        <div class="download-step"><span class="download-step-num">3</span><span class="download-step-text">Open the app, register and start playing</span></div>
+      </div>
+      <div class="download-files-title"><i class="fa-solid fa-file-zipper"></i> Available Downloads</div>
+      <div class="download-files">
+        <a href="https://www.upload-apk.com/LHKk5a1K9KvdTcI" class="download-file-card" target="_blank" rel="noopener">
+          <div class="df-icon"><i class="fa-solid fa-file-zipper"></i></div>
+          <div class="df-info">
+            <div class="df-name">Mira 555 App v2.1.0</div>
+            <div class="df-meta">APK · 28 MB · Updated Today</div>
+          </div>
+          <div class="df-btn"><i class="fa-solid fa-download"></i></div>
+        </a>
+      </div>
+      <a href="https://www.upload-apk.com/LHKk5a1K9KvdTcI" class="btn-primary ripple" style="margin-bottom:12px" target="_blank" rel="noopener"><i class="fa-solid fa-download"></i> Download APK Now</a>
+      <div class="ios-install">
+        <div class="ios-install-title"><i class="fa-brands fa-apple"></i> iOS Users — Add to Home Screen</div>
+        <ol>
+          <li>Open Safari and visit our website</li>
+          <li>Tap the <strong>Share</strong> button <i class="fa-solid fa-square-arrow-up"></i></li>
+          <li>Select <strong>"Add to Home Screen"</strong></li>
+          <li>Tap <strong>"Add"</strong> — the app icon will appear on your home screen</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="section-header reveal">
+    <div class="section-label"><i class="fa-solid fa-circle-question"></i> FAQ</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub">Everything you need to know about Mira 555</p>
+  </div>
+  <div class="faq-list reveal">
+    <div class="faq-item open">
+      <button class="faq-q">How do I add points to my wallet? <i class="fa-solid fa-chevron-down"></i></button>
+      <div class="faq-a"><p>You can add points by tapping on "Add Money" in the app. Choose from predefined amounts (₹200 to ₹5,000) or enter a custom amount. Pay via UPI, scan the QR code, and enter your UTR number. Funds are credited within 5–10 minutes after admin verification.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How do I withdraw my winnings? <i class="fa-solid fa-chevron-down"></i></button>
+      <div class="faq-a"><p>Go to the Funds section and select "Withdraw". Choose your preferred method — UPI or Bank Account. Enter the amount and your details. Withdrawals are processed within 24 hours. Minimum withdrawal is ₹1,000.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">What are the different game types and rates? <i class="fa-solid fa-chevron-down"></i></button>
+      <div class="faq-a"><p>Mira 555 offers Single Digit (₹10 → ₹95), Jodi (₹10 → ₹950), Single Pana (₹10 → ₹1,500), Double Pana (₹10 → ₹3,000), Triple Pana (₹10 → ₹6,000), Half Sangam (₹10 → ₹12,000), Full Sangam (₹10 → ₹1,20,000), and Jackpot Jodi (₹10 → ₹1,000). Check the Game Rates section above for complete details.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Is Mira 555 safe and secure? <i class="fa-solid fa-chevron-down"></i></button>
+      <div class="faq-a"><p>Absolutely. Mira 555 uses 256-bit SSL encryption for all transactions. Your personal data and financial information are fully protected. We are trusted by over 50,000 verified players across India.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How can I contact customer support? <i class="fa-solid fa-chevron-down"></i></button>
+      <div class="faq-a"><p>You can reach us via WhatsApp at <strong>8302448324</strong>, Telegram at <strong>@J0DI66</strong>, or call us directly at <strong>8302448324</strong>. Our support team is available 24/7 and average response time is under 5 minutes.</p></div>
+    </div>
+  </div>
+  <div class="faq-contact reveal">
+    <p>Still have questions? Contact our support team</p>
+    <div class="faq-contact-btns">
+      <a href="https://wa.me/918302448324" class="faq-contact-btn wa"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+      <a href="tel:+918302448324" class="faq-contact-btn tg" style="background:var(--g);box-shadow:0 4px 14px rgba(55,99,105,.3)"><i class="fa-solid fa-phone"></i> Call Now</a>
+      <a href="https://t.me/J0DI66" class="faq-contact-btn tg" style="background:#1d6f9c"><i class="fa-brands fa-telegram"></i> Telegram</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+  <div class="nav-logo"><img src="https://i.postimg.cc/mrTGQ99h/Screenshot-2026-07-09-185638.png" alt="Mira 555"></div>
+      <p>India's most trusted and premium Satta Matka platform. Play smart, win big. Safe, secure, and instant payouts guaranteed.</p>
+      <div class="footer-social">
+        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        <a href="https://t.me/J0DI66"><i class="fa-brands fa-telegram"></i></a>
+      </div>
+      <div class="footer-18"><span style="background:rgba(255,255,255,.1);border-radius:4px;padding:1px 6px;font-weight:900">18+</span> Players must be 18+. Underage gambling is prohibited. Play responsibly.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#rates">Game Rates</a>
+        <a href="#features">Features</a>
+        <a href="#winners">Winners</a>
+        <a href="#howtoplay">How to Play</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Support</div>
+      <div class="footer-links">
+        <a href="tel:+918302448324">📞 Call Us</a>
+        <a href="https://wa.me/918302448324">💬 WhatsApp</a>
+        <a href="https://t.me/J0DI66">✈️ Telegram</a>
+        <a href="#faq">❓ FAQ</a>
+        <a href="#">📄 Terms & Conditions</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Download</div>
+      <div class="footer-links">
+        <a href="https://www.upload-apk.com/LHKk5a1K9KvdTcI" target="_blank" rel="noopener" class="btn-primary" style="padding:12px 18px;font-size:13px;border-radius:12px;display:inline-flex"><i class="fa-solid fa-download"></i> Download APK</a>
+        <p style="font-size:11px;margin-top:12px;color:rgba(255,255,255,.3);line-height:1.5">#218, Ocean Heights<br>Gibraltar GX11 1AA</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Mira 555. All rights reserved.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── RIPPLE EFFECT ──
+document.querySelectorAll('.ripple').forEach(el => {
+  el.addEventListener('click', function(e) {
+    const rect = this.getBoundingClientRect();
+    const r = document.createElement('span');
+    r.className = 'ripple-effect';
+    const size = Math.max(rect.width, rect.height);
+    r.style.width = r.style.height = size + 'px';
+    r.style.left = (e.clientX - rect.left - size/2) + 'px';
+    r.style.top = (e.clientY - rect.top - size/2) + 'px';
+    this.appendChild(r);
+    setTimeout(() => r.remove(), 600);
+  });
+});
+
+// ── MAGNETIC BUTTON HOVER ──
+document.querySelectorAll('.btn-primary, .btn-secondary, .btn-gold').forEach(btn => {
+  btn.addEventListener('mousemove', function(e) {
+    const rect = this.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width/2;
+    const y = e.clientY - rect.top - rect.height/2;
+    const dist = Math.sqrt(x*x + y*y);
+    const strength = Math.min(12, dist * 0.15);
+    const angle = Math.atan2(y, x);
+    this.style.transform = `translate(${Math.cos(angle) * strength * 0.3}px, ${Math.sin(angle) * strength * 0.3}px)`;
+  });
+  btn.addEventListener('mouseleave', function() {
+    this.style.transform = '';
+  });
+});
+
+// ── TYPING EFFECT ──
+(function(){
+  const words = ['Matka Platform', 'Gaming Experience', 'Winning Destination'];
+  let i = 0, j = 0, isDeleting = false;
+  const el = document.getElementById('heroType');
+  function type(){
+    const word = words[i];
+    if(isDeleting){
+      el.textContent = word.substring(0, j--);
+      if(j < 0){ isDeleting = false; i = (i+1) % words.length; setTimeout(type, 400); return; }
+      setTimeout(type, 40);
+    } else {
+      el.textContent = word.substring(0, j++);
+      if(j > word.length){ isDeleting = true; setTimeout(type, 2000); return; }
+      setTimeout(type, 80);
+    }
+  }
+  type();
+})();
+
+// ── NAV SCROLL ──
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', ()=>{
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, {passive:true});
+
+// ── HAMBURGER ──
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+hamburger.addEventListener('click', ()=>{
+  hamburger.classList.toggle('open');
+  navLinks.classList.toggle('open');
+  const isOpen = navLinks.classList.contains('open');
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+  document.getElementById('stickyBar').style.display = isOpen ? 'none' : '';
+});
+navLinks.querySelectorAll('a').forEach(a=>{
+  a.addEventListener('click', ()=>{ hamburger.classList.remove('open'); navLinks.classList.remove('open'); document.body.style.overflow=''; document.getElementById('stickyBar').style.display=''; });
+});
+
+// ── FAQ ACCORDION ──
+document.querySelectorAll('.faq-q').forEach(btn=>{
+  btn.addEventListener('click', ()=>{ btn.parentElement.classList.toggle('open'); });
+});
+
+// ── STICKY BAR ──
+setTimeout(()=>{ document.getElementById('stickyBar').classList.add('show'); }, 1500);
+
+// ── SCROLL REVEAL ──
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      if(entry.target.classList.contains('stagger-children')) {
+        entry.target.querySelectorAll(':scope > *').forEach((child, idx) => {
+          child.style.transitionDelay = (idx * 60) + 'ms';
+        });
+      }
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+// ── COUNT UP ──
+function animateCountUp(el){
+  const target = parseFloat(el.getAttribute('data-target'));
+  if(!target || el._counted) return;
+  el._counted = true;
+  const duration = 2000, start = performance.now();
+  function tick(now){
+    const p = Math.min((now - start) / duration, 1);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.floor(eased * target);
+    if(p < 1) requestAnimationFrame(tick); else el.textContent = target;
+  }
+  requestAnimationFrame(tick);
+}
+const countObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{ if(entry.isIntersecting){ animateCountUp(entry.target); countObserver.unobserve(entry.target); } });
+}, {threshold:.5});
+document.querySelectorAll('.count-up').forEach(el=>countObserver.observe(el));
+
+// ── CARD MARKET PARALLAX (hero mockup) ──
+const mockup = document.getElementById('cardMockup');
+if (mockup) {
+  mockup.addEventListener('mousemove', function(e) {
+    const rect = this.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    this.style.transform = `rotateY(${x * -6}deg) rotateX(${y * 4}deg) translateZ(10px)`;
+  });
+  mockup.addEventListener('mouseleave', function() {
+    this.style.transform = 'rotateY(-3deg) rotateX(2deg)';
+  });
+}
+
+// ── RING CANVAS ──
+document.querySelectorAll('[data-ring]').forEach(canvas => {
+  const percent = parseInt(canvas.getAttribute('data-percent'));
+  const color = canvas.getAttribute('data-color') || '#376369';
+  const ctx = canvas.getContext('2d');
+  const w = 100, h = 100;
+  canvas.width = w; canvas.height = h;
+  const cx = w/2, cy = h/2, r = 40, line = 5;
+  let startAngle = -Math.PI / 2;
+
+  function draw(pct){
+    ctx.clearRect(0, 0, w, h);
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.strokeStyle = 'rgba(0,0,0,.06)';
+    ctx.lineWidth = line;
+    ctx.stroke();
+    const endAngle = startAngle + (Math.PI * 2 * pct / 100);
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, startAngle, endAngle);
+    ctx.strokeStyle = color;
+    ctx.lineWidth = line;
+    ctx.lineCap = 'round';
+    ctx.stroke();
+  }
+  draw(0);
+
+  const ringObserver = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const dur = 1500, start = performance.now();
+        function tick(now){
+          const p = Math.min((now - start) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          draw(percent * eased);
+          if(p < 1) requestAnimationFrame(tick); else draw(percent);
+        }
+        requestAnimationFrame(tick);
+        ringObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:.5});
+  ringObserver.observe(canvas);
+});
+
+// ── CONFETTI BURST ──
+function fireConfetti(){
+  const container = document.createElement('div');
+  container.className = 'confetti-container';
+  document.body.appendChild(container);
+  const colors = ['#376369','#d4a853','#22c55e','#3b82f6','#e2c275','#ef4444','#a855f7'];
+  for(let i=0; i<60; i++){
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.width = (Math.random() * 6 + 4) + 'px';
+    piece.style.height = (Math.random() * 6 + 4) + 'px';
+    piece.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+    piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    piece.style.animationDelay = (Math.random() * .5) + 's';
+    container.appendChild(piece);
+  }
+  setTimeout(()=> container.remove(), 4500);
+}
+
+// Trigger confetti on hero CTA clicks
+document.querySelectorAll('.btn-primary, .btn-gold').forEach(btn=>{
+  btn.addEventListener('click', fireConfetti);
+});
+
+// ── SMOOTH SCROLL ──
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click', e=>{
+    const id = a.getAttribute('href');
+    if(id === '#') return;
+    const target = document.querySelector(id);
+    if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); }
+  });
+});
+
+// ── PARALLAX PARTICLES ──
+(function(){
+  const hero = document.querySelector('.hero');
+  for(let i=0; i<15; i++){
+    const p = document.createElement('div');
+    p.className = 'hero-particle';
+    const size = Math.random() * 6 + 3;
+    p.style.width = size + 'px'; p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.top = Math.random() * 100 + '%';
+    p.style.animation = `floatParticle ${Math.random() * 6 + 4}s ease-in-out infinite`;
+    p.style.animationDelay = (Math.random() * 4) + 's';
+    hero.appendChild(p);
+  }
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes floatParticle{0%,100%{transform:translate(0,0);opacity:.08}25%{transform:translate(10px,-15px);opacity:.15}50%{transform:translate(-8px,10px);opacity:.08}75%{transform:translate(12px,8px);opacity:.12}}
+  `;
+  document.head.appendChild(style);
+})();
+</script>
+</body>
+</html>
